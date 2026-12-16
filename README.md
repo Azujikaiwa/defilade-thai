@@ -13,6 +13,8 @@
 
 ทุกเวอร์ชันอยู่ที่หน้า [Releases](https://github.com/azujikaiwa/defilade-thai/releases) [All versions on the Releases page]
 
+หรือโหลดจาก [Nexus Mods](https://www.nexusmods.com/defilade/mods/122) (ติดตั้งเอง ไม่มีตัวติดตั้งอัตโนมัติ) [Also on Nexus Mods, manual install]
+
 ## ติดตั้งแบบง่าย [Easy install]
 
 1. ดาวน์โหลด ZIP จากลิงก์ด้านบน [Download the ZIP above]
