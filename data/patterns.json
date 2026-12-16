@@ -1,0 +1,552 @@
+[
+  {
+    "id": "seats_summary",
+    "contains": "  ·  ",
+    "regex": "^(\\d+(?:v\\d+)+)  ·  (ECHELON|CLASSIC|\\d+ BOTS)$",
+    "replace_zh_TW": "$1  ·  $T2",
+    "replace_zh_CN": "$1  ·  $T2",
+    "tests": {
+      "match": [
+        {
+          "in": "1v1  ·  ECHELON",
+          "zh_TW": "1v1  ·  梯隊",
+          "zh_CN": "1v1  ·  梯队"
+        },
+        {
+          "in": "2v2  ·  3 BOTS",
+          "zh_TW": "2v2  ·  3 名電腦玩家",
+          "zh_CN": "2v2  ·  3 名电脑玩家"
+        }
+      ],
+      "no_match": [
+        "1v1  ·  Player",
+        "Alice  ·  CLASSIC"
+      ]
+    },
+    "replace_th": "$1  ·  $T2"
+  },
+  {
+    "id": "demo_footer",
+    "prefix": "DEMO · ",
+    "contains": "RBGames",
+    "regex": "^DEMO · (v[0-9.]+\\s+build\\s+.+?) · © (20[0-9]{2} RBGames)$",
+    "replace_zh_TW": "試玩版 · $1 · © $2",
+    "replace_zh_CN": "试玩版 · $1 · © $2",
+    "tests": {
+      "match": [
+        {
+          "in": "DEMO · v0.1.212  build 04 Dec 06:23 · © 2026 RBGames",
+          "zh_TW": "試玩版 · v0.1.212  build 04 Dec 06:23 · © 2026 RBGames",
+          "zh_CN": "试玩版 · v0.1.212  build 04 Dec 06:23 · © 2026 RBGames"
+        }
+      ],
+      "no_match": [
+        "DEMO_PLAYER_NAME",
+        "Player said DEMO · hi"
+      ]
+    },
+    "replace_th": "เดโม · $1 · © $2"
+  },
+  {
+    "id": "menu_hint_bar",
+    "prefix": "↑↓ choose",
+    "contains": "F11",
+    "regex": "^↑↓ choose\\s+ENTER select\\s+F11 fullscreen\\s+F3 frame time$",
+    "replace_zh_TW": "↑↓ 選擇      ENTER 確定      F11 全螢幕      F3 影格時間",
+    "replace_zh_CN": "↑↓ 选择      ENTER 确认      F11 全屏      F3 帧时间",
+    "tests": {
+      "match": [
+        {
+          "in": "↑↓ choose      ENTER select      F11 fullscreen      F3 frame time",
+          "zh_TW": "↑↓ 選擇      ENTER 確定      F11 全螢幕      F3 影格時間",
+          "zh_CN": "↑↓ 选择      ENTER 确认      F11 全屏      F3 帧时间"
+        }
+      ],
+      "no_match": [
+        "choose your unit"
+      ]
+    },
+    "replace_th": "↑↓ เลือก      ENTER ตกลง      F11 เต็มจอ      F3 เวลาต่อเฟรม"
+  },
+  {
+    "id": "graphics_renderer_note",
+    "prefix": "the men think, see and shoot",
+    "contains": "Renderer:",
+    "regex": "^the men think, see and shoot the same at every preset\\. Renderer: (.+)$",
+    "replace_zh_TW": "所有畫質預設下，士兵的思考、視野與射擊表現完全一致。渲染器：$1",
+    "replace_zh_CN": "所有画质预设下，士兵的思考、视野与射击表现完全一致。渲染器：$1",
+    "tests": {
+      "match": [
+        {
+          "in": "the men think, see and shoot the same at every preset. Renderer: vulkan",
+          "zh_TW": "所有畫質預設下，士兵的思考、視野與射擊表現完全一致。渲染器：vulkan",
+          "zh_CN": "所有画质预设下，士兵的思考、视野与射击表现完全一致。渲染器：vulkan"
+        }
+      ],
+      "no_match": [
+        "Renderer: vulkan"
+      ]
+    },
+    "replace_th": "ทหารคิด มองเห็น และยิงเหมือนกันทุกพรีเซ็ต ตัวเรนเดอร์: $1"
+  },
+  {
+    "id": "pronoun_it",
+    "key": "it",
+    "regex": "^it$",
+    "replace_zh_TW": "它",
+    "replace_zh_CN": "它",
+    "tests": {
+      "match": [
+        {
+          "in": "it",
+          "zh_TW": "它",
+          "zh_CN": "它"
+        }
+      ],
+      "no_match": [
+        "item",
+        "IT",
+        "it is"
+      ]
+    },
+    "replace_th": "มัน"
+  },
+  {
+    "id": "chapter_number",
+    "regex": "^(\\d+)  ·  ([A-Z][A-Z ]*)$",
+    "replace_zh_TW": "$1  ·  $t2",
+    "replace_zh_CN": "$1  ·  $t2",
+    "tests": {
+      "match": [
+        {
+          "in": "1  ·  YOUR MEN",
+          "zh_TW": "1  ·  你的部隊",
+          "zh_CN": "1  ·  你的部队"
+        }
+      ],
+      "no_match": [
+        "1 · YOUR MEN",
+        "YOUR MEN  ·  1",
+        "7  ·  7 MEN"
+      ]
+    },
+    "replace_th": "$1  ·  $t2"
+  },
+  {
+    "id": "loading_sized_mission",
+    "key": "mission",
+    "regex": "^building (?:a|an) (.+?) mission -- this takes longer \\.\\.\\.$",
+    "replace_zh_TW": "正在建立$t1任務——需要較長時間…",
+    "replace_zh_CN": "正在生成$t1任务——需要较长时间…",
+    "tests": {
+      "match": [
+        {
+          "in": "building a SMALL mission -- this takes longer ...",
+          "zh_TW": "正在建立小型任務——需要較長時間…",
+          "zh_CN": "正在生成小型任务——需要较长时间…"
+        }
+      ],
+      "no_match": [
+        "building the mission ...",
+        "building the front -- this takes longer ..."
+      ]
+    },
+    "replace_th": "กำลังสร้างภารกิจ$t1 -- รอนานกว่าปกติ ..."
+  },
+  {
+    "id": "steam_lobby_off",
+    "key": "lobby",
+    "regex": "^Steam is not running, so the online lobby is off\\. Start Steam and open the game again\\.$",
+    "replace_zh_TW": "Steam 未執行，線上大廳已關閉。請啟動 Steam 後重新開啟遊戲。",
+    "replace_zh_CN": "Steam 未运行，在线大厅已关闭。请启动 Steam 后重新打开游戏。",
+    "tests": {
+      "match": [
+        {
+          "in": "Steam is not running, so the online lobby is off. Start Steam and open the game again.",
+          "zh_TW": "Steam 未執行，線上大廳已關閉。請啟動 Steam 後重新開啟遊戲。",
+          "zh_CN": "Steam 未运行，在线大厅已关闭。请启动 Steam 后重新打开游戏。"
+        }
+      ],
+      "no_match": [
+        "Steam is not running.",
+        "Steam is not running, so the online lobby is off. Start Steam and open the game again, or play on this network."
+      ]
+    },
+    "replace_th": "Steam ไม่ได้เปิดอยู่ ล็อบบี้ออนไลน์จึงปิด เปิด Steam แล้วเปิดเกมใหม่อีกครั้ง"
+  },
+  {
+    "id": "steam_lobby_off_lan",
+    "key": "lobby",
+    "regex": "^Steam is not running, so the online lobby is off\\. Start Steam and open the game again, or play on this network\\.$",
+    "replace_zh_TW": "Steam 未執行，線上大廳已關閉。請啟動 Steam 後重新開啟遊戲，或在這個區域網路上遊玩。",
+    "replace_zh_CN": "Steam 未运行，在线大厅已关闭。请启动 Steam 后重新打开游戏，或在此局域网内游玩。",
+    "tests": {
+      "match": [
+        {
+          "in": "Steam is not running, so the online lobby is off. Start Steam and open the game again, or play on this network.",
+          "zh_TW": "Steam 未執行，線上大廳已關閉。請啟動 Steam 後重新開啟遊戲，或在這個區域網路上遊玩。",
+          "zh_CN": "Steam 未运行，在线大厅已关闭。请启动 Steam 后重新打开游戏，或在此局域网内游玩。"
+        }
+      ],
+      "no_match": [
+        "Steam is not running, so the online lobby is off. Start Steam and open the game again."
+      ]
+    },
+    "replace_th": "Steam ไม่ได้เปิดอยู่ ล็อบบี้ออนไลน์จึงปิด เปิด Steam แล้วเปิดเกมใหม่อีกครั้ง หรือเล่นในเครือข่ายนี้"
+  },
+  {
+    "id": "scope_readout_hold",
+    "key": "ZERO",
+    "contains": "     ZERO ",
+    "regex": "^(\\d+x)     (ZERO -?\\d+)     (\\d+ M)     (HOLD .+)$",
+    "replace_zh_TW": "$1     $t2     $t3     $t4",
+    "replace_zh_CN": "$1     $t2     $t3     $t4",
+    "tests": {
+      "match": [
+        {
+          "in": "4x     ZERO 100     350 M     HOLD 1.2 UNDER",
+          "zh_TW": "4x     歸零 100     350 公尺     修正 1.2 偏下",
+          "zh_CN": "4x     归零 100     350 米     修正 1.2 偏下"
+        }
+      ],
+      "no_match": [
+        "4x     ZERO 100     350 M",
+        "4x ZERO 100 350 M HOLD 1.2 UNDER"
+      ]
+    },
+    "replace_th": "$1     $t2     $t3     $t4"
+  },
+  {
+    "id": "scope_readout",
+    "key": "ZERO",
+    "contains": "     ZERO ",
+    "regex": "^(\\d+x)     (ZERO -?\\d+)     (\\d+ M|R  LASE)$",
+    "replace_zh_TW": "$1     $t2     $t3",
+    "replace_zh_CN": "$1     $t2     $t3",
+    "tests": {
+      "match": [
+        {
+          "in": "4x     ZERO 100     R  LASE",
+          "zh_TW": "4x     歸零 100     R  雷射測距",
+          "zh_CN": "4x     归零 100     R  激光测距"
+        },
+        {
+          "in": "8x     ZERO 300     420 M",
+          "zh_TW": "8x     歸零 300     420 公尺",
+          "zh_CN": "8x     归零 300     420 米"
+        }
+      ],
+      "no_match": [
+        "4x     ZERO 100     350 M     HOLD 1.2 UNDER",
+        "4x ZERO 100 R LASE"
+      ]
+    },
+    "replace_th": "$1     $t2     $t3"
+  },
+  {
+    "id": "radio_vocal_prefix",
+    "last": true,
+    "regex": "^(\\([A-Z ]+\\)|HMM \\.\\.\\.) ([^a-z]+)$",
+    "replace_zh_TW": "$T1$T2",
+    "replace_zh_CN": "$T1$T2",
+    "tests": {
+      "match": [
+        {
+          "in": "(BREATHING) CONTACT, MOVING",
+          "zh_TW": "（呼吸聲）接敵，移動中",
+          "zh_CN": "（呼吸声）接敌，移动中"
+        },
+        {
+          "in": "HMM ... STAY LOW",
+          "zh_TW": "嗯…壓低身子",
+          "zh_CN": "嗯…压低身子"
+        }
+      ],
+      "no_match": [
+        "(BREATHING)",
+        "(breathing) contact"
+      ]
+    },
+    "replace_th": "$T1 $T2"
+  },
+  {
+    "id": "pause_renderer_note",
+    "key": "renderer",
+    "prefix": "renderer ",
+    "regex": "^renderer ([a-z0-9 ._-]+)$",
+    "replace_zh_TW": "渲染器：$1",
+    "replace_zh_CN": "渲染器：$1",
+    "tests": {
+      "match": [
+        {
+          "in": "renderer vulkan",
+          "zh_TW": "渲染器：vulkan",
+          "zh_CN": "渲染器：vulkan"
+        }
+      ],
+      "no_match": [
+        "Renderer vulkan",
+        "renderer"
+      ]
+    },
+    "replace_th": "ตัวเรนเดอร์ $1"
+  },
+  {
+    "id": "radio_join",
+    "last": true,
+    "contains": ", ",
+    "regex": "^([^,a-z]+), ([^a-z]+)$",
+    "replace_zh_TW": "$T1，$T2",
+    "replace_zh_CN": "$T1，$T2",
+    "tests": {
+      "match": [
+        {
+          "in": "CONTACT, MOVING, STAY LOW",
+          "zh_TW": "接敵，移動中，壓低身子",
+          "zh_CN": "接敌，移动中，压低身子"
+        }
+      ],
+      "no_match": [
+        "Contact, moving",
+        "CONTACT MOVING"
+      ]
+    },
+    "replace_th": "$T1 $T2"
+  },
+  {
+    "id": "storey_hatch_up",
+    "key": "UP",
+    "contains": " / ",
+    "regex": "^(\\d+) / (\\d+) UP((?:, \\d+ WAIT)?)$",
+    "replace_zh_TW": "$1 / $2 上來$t3",
+    "replace_zh_CN": "$1 / $2 上来$t3",
+    "tests": {
+      "match": [
+        {
+          "in": "3 / 8 UP",
+          "zh_TW": "3 / 8 上來",
+          "zh_CN": "3 / 8 上来"
+        },
+        {
+          "in": "3 / 8 UP, 2 WAIT",
+          "zh_TW": "3 / 8 上來，2 人等候",
+          "zh_CN": "3 / 8 上来，2 人等候"
+        }
+      ],
+      "no_match": [
+        "BRING 3 UP",
+        "3 / 8 UPS"
+      ]
+    },
+    "replace_th": "$1 / $2 ขึ้น$t3"
+  },
+  {
+    "id": "storey_hatch_down",
+    "key": "DOWN",
+    "contains": " / ",
+    "regex": "^(\\d+) / (\\d+) DOWN((?:, \\d+ WAIT)?)$",
+    "replace_zh_TW": "$1 / $2 下去$t3",
+    "replace_zh_CN": "$1 / $2 下去$t3",
+    "tests": {
+      "match": [
+        {
+          "in": "0 / 4 DOWN",
+          "zh_TW": "0 / 4 下去",
+          "zh_CN": "0 / 4 下去"
+        },
+        {
+          "in": "1 / 4 DOWN, 3 WAIT",
+          "zh_TW": "1 / 4 下去，3 人等候",
+          "zh_CN": "1 / 4 下去，3 人等候"
+        }
+      ],
+      "no_match": [
+        "DOWN",
+        "1 / 4 DOWNED"
+      ]
+    },
+    "replace_th": "$1 / $2 ลง$t3"
+  },
+  {
+    "id": "ied_look_tab",
+    "prefix": "IED  ·  ",
+    "regex": "^IED  ·  ([A-Z][A-Z ]*)$",
+    "replace_zh_TW": "土製炸彈  ·  $T1",
+    "replace_zh_CN": "简易炸弹  ·  $T1",
+    "tests": {
+      "match": [
+        {
+          "in": "IED  ·  TYRES",
+          "zh_TW": "土製炸彈  ·  輪胎堆",
+          "zh_CN": "简易炸弹  ·  轮胎堆"
+        },
+        {
+          "in": "IED  ·  BIN BAGS",
+          "zh_TW": "土製炸彈  ·  垃圾袋",
+          "zh_CN": "简易炸弹  ·  垃圾袋"
+        }
+      ],
+      "no_match": [
+        "IED  ·  ",
+        "IED · TYRES"
+      ]
+    },
+    "replace_th": "ระเบิดแสวงเครื่อง  ·  $T1"
+  },
+  {
+    "id": "nickname_quotes",
+    "prefix": "“",
+    "regex": "^“([^“”]+)”$",
+    "replace_zh_TW": "「$T1」",
+    "replace_zh_CN": "“$T1”",
+    "tests": {
+      "match": [
+        {
+          "in": "“CAT”",
+          "zh_TW": "「九命貓」",
+          "zh_CN": "“九命猫”"
+        }
+      ],
+      "no_match": [
+        "“CAT” and “OWL”",
+        "\"CAT\""
+      ]
+    },
+    "replace_th": "“$T1”"
+  },
+  {
+    "id": "fpv_callsign",
+    "regex": "^(BLINK|HORNET|WASP|KESTREL|MAGPIE|RAVEN|SWIFT|OWL) (\\d+)$",
+    "replace_zh_TW": "$T1 $2",
+    "replace_zh_CN": "$T1 $2",
+    "tests": {
+      "match": [
+        {
+          "in": "OWL 3",
+          "zh_TW": "貓頭鷹 3",
+          "zh_CN": "猫头鹰 3"
+        },
+        {
+          "in": "HORNET 12",
+          "zh_TW": "虎頭蜂 12",
+          "zh_CN": "胡蜂 12"
+        }
+      ],
+      "no_match": [
+        "OWL",
+        "SQUAD 3"
+      ]
+    },
+    "replace_th": "$T1 $2"
+  },
+  {
+    "id": "roster_tags_you_host",
+    "key": "HOST",
+    "prefix": "YOU  ·  HOST",
+    "regex": "^YOU  ·  HOST$",
+    "replace_zh_TW": "你  ·  房主",
+    "replace_zh_CN": "你  ·  房主",
+    "tests": {
+      "match": [
+        {
+          "in": "YOU  ·  HOST",
+          "zh_TW": "你  ·  房主",
+          "zh_CN": "你  ·  房主"
+        }
+      ],
+      "no_match": [
+        "YOU  ·  HOST  ·  OUT"
+      ]
+    },
+    "replace_th": "คุณ  ·  โฮสต์"
+  },
+  {
+    "id": "roster_tags_you_host_out",
+    "key": "HOST",
+    "prefix": "YOU  ·  HOST",
+    "regex": "^YOU  ·  HOST  ·  OUT$",
+    "replace_zh_TW": "你  ·  房主  ·  出局",
+    "replace_zh_CN": "你  ·  房主  ·  出局",
+    "tests": {
+      "match": [
+        {
+          "in": "YOU  ·  HOST  ·  OUT",
+          "zh_TW": "你  ·  房主  ·  出局",
+          "zh_CN": "你  ·  房主  ·  出局"
+        }
+      ],
+      "no_match": [
+        "YOU  ·  HOST"
+      ]
+    },
+    "replace_th": "คุณ  ·  โฮสต์  ·  ตกรอบ"
+  },
+  {
+    "id": "roster_tags_host_out",
+    "key": "HOST",
+    "prefix": "HOST  ·  ",
+    "regex": "^HOST  ·  OUT$",
+    "replace_zh_TW": "房主  ·  出局",
+    "replace_zh_CN": "房主  ·  出局",
+    "tests": {
+      "match": [
+        {
+          "in": "HOST  ·  OUT",
+          "zh_TW": "房主  ·  出局",
+          "zh_CN": "房主  ·  出局"
+        }
+      ],
+      "no_match": [
+        "HOST"
+      ]
+    },
+    "replace_th": "โฮสต์  ·  ตกรอบ"
+  },
+  {
+    "id": "roster_tags_you_out",
+    "key": "OUT",
+    "prefix": "YOU  ·  ",
+    "regex": "^YOU  ·  OUT$",
+    "replace_zh_TW": "你  ·  出局",
+    "replace_zh_CN": "你  ·  出局",
+    "tests": {
+      "match": [
+        {
+          "in": "YOU  ·  OUT",
+          "zh_TW": "你  ·  出局",
+          "zh_CN": "你  ·  出局"
+        }
+      ],
+      "no_match": [
+        "YOU"
+      ]
+    },
+    "replace_th": "คุณ  ·  ตกรอบ"
+  },
+  {
+    "id": "conquest_site_label",
+    "key": "THE",
+    "regex": "^([A-Z])  (THE (?:TRENCHES|FARM|VILLAGE))$",
+    "replace_zh_TW": "$1  $T2",
+    "replace_zh_CN": "$1  $T2",
+    "tests": {
+      "match": [
+        {
+          "in": "A  THE FARM",
+          "zh_TW": "A  農場",
+          "zh_CN": "A  农场"
+        },
+        {
+          "in": "C  THE TRENCHES",
+          "zh_TW": "C  戰壕",
+          "zh_CN": "C  战壕"
+        }
+      ],
+      "no_match": [
+        "A  THE FARMS",
+        "AB  THE FARM"
+      ]
+    },
+    "replace_th": "$1  $T2"
+  }
+]
