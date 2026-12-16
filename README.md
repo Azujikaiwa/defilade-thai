@@ -7,7 +7,21 @@
 - ไม่แก้ไฟล์เกมเดิม แปลเฉพาะตอนแสดงผล [Display-only, game files untouched]
 - ใช้ได้กับ Defilade ตัวเต็ม (Early Access) และ Defilade Demo บน Steam สำหรับ Windows [Steam full game and demo, Windows]
 
-## ติดตั้งหรืออัปเดต [Install or update]
+## ดาวน์โหลด [Download]
+
+**[⬇ ดาวน์โหลด ZIP เวอร์ชันล่าสุด [Download the latest ZIP]](https://github.com/azujikaiwa/defilade-thai/releases/latest/download/Defilade_Thai_XRL8-win64-v1.0.0.zip)** (ประมาณ 3.7 MB [about 3.7 MB])
+
+ทุกเวอร์ชันอยู่ที่หน้า [Releases](https://github.com/azujikaiwa/defilade-thai/releases) [All versions on the Releases page]
+
+## ติดตั้งแบบง่าย [Easy install]
+
+1. ดาวน์โหลด ZIP จากลิงก์ด้านบน [Download the ZIP above]
+2. คลิกขวาที่ไฟล์ แล้วเลือก แตกไฟล์ทั้งหมด (Extract All) [Right-click the file and choose Extract All]
+3. ปิดเกม แล้วดับเบิลคลิก `install_or_update.bat` ในโฟลเดอร์ที่แตกออกมา ระบบจะหาโฟลเดอร์เกมให้เอง [Close the game and double-click install_or_update.bat; it finds the game folder]
+4. ถ้า Windows ขึ้นหน้าต่างเตือน ให้กด ข้อมูลเพิ่มเติม (More info) แล้วกด เรียกใช้ต่อไป (Run anyway) [If Windows SmartScreen warns, choose More info, then Run anyway]
+5. เปิดเกมจาก Steam ตามปกติ [Start the game from Steam]
+
+## ติดตั้งหรืออัปเดตด้วย PowerShell [Install or update with PowerShell]
 
 ปิดเกม แล้วเปิด PowerShell วางคำสั่งนี้ [Close the game, open PowerShell and paste]:
 
@@ -23,7 +37,7 @@ irm https://raw.githubusercontent.com/azujikaiwa/defilade-thai/main/install.ps1 
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/azujikaiwa/defilade-thai/main/install.ps1))) -GameDir "D:\SteamLibrary\steamapps\common\Defilade"
 ```
 
-ติดตั้งเอง: ดาวน์โหลด zip จาก [Releases](https://github.com/azujikaiwa/defilade-thai/releases/latest) แล้วก๊อป `hid.dll` กับโฟลเดอร์ `xrl8_thai` ไปไว้ข้าง `Defilade.exe` [Manual: copy hid.dll and xrl8_thai next to Defilade.exe]
+ติดตั้งเอง: แตก ZIP แล้วก๊อป `hid.dll` กับโฟลเดอร์ `xrl8_thai` ไปไว้ข้าง `Defilade.exe` [Manual: copy hid.dll and xrl8_thai next to Defilade.exe]
 
 ## ถอนม็อด [Uninstall]
 
