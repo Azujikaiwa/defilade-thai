@@ -104,8 +104,9 @@ function Get-SteamLibraries {
     }
     $libs = [System.Collections.Generic.List[string]]::new()
     foreach ($root in ($roots | Select-Object -Unique)) {
+        if (-not (Test-Path -LiteralPath $root)) { continue }   # Steam folder on a drive that is gone
         if (-not $libs.Contains($root)) { $libs.Add($root) }
-        $vdf = Join-Path $root "steamapps\libraryfolders.vdf"
+        $vdf = [IO.Path]::Combine($root, "steamapps", "libraryfolders.vdf")
         if (Test-Path -LiteralPath $vdf) {
             $text = [string](Get-Content -LiteralPath $vdf -Raw -Encoding UTF8)
             foreach ($m in [regex]::Matches($text, '"path"\s+"([^"]+)"')) {
@@ -119,17 +120,20 @@ function Get-SteamLibraries {
 
 function Find-Games {
     if ($GameDir -ne "") {
-        if (-not (Test-Path (Join-Path $GameDir "Defilade.exe"))) { throw "ไม่พบ Defilade.exe ในโฟลเดอร์นี้ [Defilade.exe not found in $GameDir]" }
+        $GameDir = $GameDir.Trim().Trim('"')
+        if (-not (Test-Path -LiteralPath ([IO.Path]::Combine($GameDir, "Defilade.exe")))) { throw "ไม่พบ Defilade.exe ในโฟลเดอร์นี้ [Defilade.exe not found in $GameDir]" }
         return @(@{ Name = "Defilade"; Path = (Resolve-Path -LiteralPath $GameDir).Path })
     }
     $found = @()
     foreach ($lib in Get-SteamLibraries) {
+        # libraryfolders.vdf can list a library on an unplugged or removed drive: skip it, Join-Path would throw
+        try { if (-not (Test-Path -LiteralPath $lib)) { continue } } catch { continue }
         foreach ($id in 5246700, 5592220) {
-            $acf = Join-Path $lib "steamapps\appmanifest_$id.acf"
+            $acf = [IO.Path]::Combine($lib, "steamapps", "appmanifest_$id.acf")
             if (-not (Test-Path -LiteralPath $acf)) { continue }
             $text = Get-Content -LiteralPath $acf -Raw -Encoding UTF8
             if ($text -notmatch '"installdir"\s+"([^"]+)"') { continue }
-            $dir = Join-Path $lib ("steamapps\common\" + $Matches[1])
+            $dir = [IO.Path]::Combine($lib, "steamapps", "common", $Matches[1])
             if (Test-Path -LiteralPath (Join-Path $dir "Defilade.exe")) {
                 $found += @{ Name = $(if ($id -eq 5592220) { "Defilade Demo" } else { "Defilade" }); Path = $dir }
             }
@@ -166,11 +170,14 @@ function Get-Zip([string]$tmp) {
 
 Show-Banner
 if (Get-Process -Name "Defilade" -ErrorAction SilentlyContinue) { Say "ปิดเกมก่อน แล้วรันใหม่อีกครั้ง" "Close the game first, then run this again" "Red"; return }
-$games = @(Find-Games)
+$games = @()
+try { $games = @(Find-Games) } catch { Say "ค้นหาเกมอัตโนมัติไม่สำเร็จ" "Auto search failed: $($_.Exception.Message)" "DarkYellow" }
 if ($games.Count -eq 0) {
     Say "หาเกมไม่เจอ ใส่โฟลเดอร์เกมเองด้วย -GameDir" "Game not found. Pass the game folder with -GameDir" "Red"
-    $GameDir = Read-Host "โฟลเดอร์เกม [Game folder, empty = cancel]"
-    if ($GameDir -eq "") { return }
+    Write-Host "   วิธีหา: ใน Steam คลิกขวา Defilade เลือก จัดการ แล้ว เรียกดูไฟล์ในเครื่อง แล้วก๊อปที่อยู่โฟลเดอร์มาวาง" -ForegroundColor Gray
+    Write-Host "   [In Steam: right-click Defilade, Manage, Browse local files, copy the folder address]" -ForegroundColor DarkGray
+    $GameDir = Read-Host "   โฟลเดอร์เกม [Game folder, empty = cancel]"
+    if ($GameDir.Trim() -eq "") { return }
     $games = @(Find-Games)
 }
 foreach ($g in $games) { Step "เจอเกม $($g.Name)" $g.Path }
