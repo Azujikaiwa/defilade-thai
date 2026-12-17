@@ -9,7 +9,7 @@
 
 ## ดาวน์โหลด [Download]
 
-**[⬇ ดาวน์โหลด ZIP เวอร์ชันล่าสุด [Download the latest ZIP]](https://github.com/azujikaiwa/defilade-thai/releases/latest/download/Defilade_Thai_XRL8-win64-v1.0.0.zip)** (ประมาณ 3.7 MB [about 3.7 MB])
+**[⬇ ดาวน์โหลด ZIP เวอร์ชันล่าสุด [Download the latest ZIP]](https://xrl8.net/dl/defilade)** (ประมาณ 3.7 MB [about 3.7 MB])
 
 ทุกเวอร์ชันอยู่ที่หน้า [Releases](https://github.com/azujikaiwa/defilade-thai/releases) [All versions on the Releases page]
 
