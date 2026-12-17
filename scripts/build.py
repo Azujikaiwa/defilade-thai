@@ -14,7 +14,7 @@ from pathlib import Path
 
 import polib
 
-from patterns import runtime_patterns
+from patterns import add_aar_aliases, runtime_patterns
 from verify import run_verify
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -130,6 +130,7 @@ def compile_lang_bundle(root: Path, lang: str) -> tuple[dict, list[dict]]:
         if up != mid and not (not sep and "script\u0004" + up in ui):
             ui.setdefault(ctx + sep + up, v)
 
+    add_aar_aliases(ui, "script\u0004", "scripts/ui/after_action.gdc\u0004")
     raw_pats = json.loads((root / "data" / "patterns.json").read_text(encoding="utf-8"))
     pats = [p.bundle() for p in runtime_patterns(raw_pats, lang, po)]
     sinks = json.loads((root / "data" / "sinks.json").read_text(encoding="utf-8"))
@@ -218,7 +219,7 @@ def main() -> int:
     if stage.exists():
         shutil.rmtree(stage)
     mod_dst = stage / "xrl8_thai"
-    shutil.copytree(ROOT / "mod" / "xrl8_thai", mod_dst)
+    shutil.copytree(ROOT / "mod" / "defilade_zh", mod_dst)
     if args.nexus:
         (mod_dst / "update.gd").unlink()
         net = [p.name for p in mod_dst.glob("*.gd") if any(k in p.read_text(encoding="utf-8") for k in ("HTTPRequest", "HTTPClient", "StreamPeer", "WebSocket", "PacketPeer"))]

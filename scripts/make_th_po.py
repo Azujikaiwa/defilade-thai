@@ -19,7 +19,7 @@ def seg(run):
     return cache[run]
 def zw(s): return TH.sub(lambda m: seg(m.group()), s)
 pot=polib.pofile('data/defilade.pot')
-th=json.load(open('/mnt/project-files/defilade/th/all_th.json'))
+th=json.load(open('data/all_th.json'))
 po=polib.POFile(); po.metadata={'Content-Type':'text/plain; charset=UTF-8','Language':'th','MIME-Version':'1.0','Content-Transfer-Encoding':'8bit'}
 ents=[e for e in pot if e.msgid]; n=0
 for i,e in enumerate(ents):

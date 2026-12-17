@@ -1,4 +1,4 @@
-Defilade ภาษาไทย v1.0.0 โดย XRL-8 ThaiMods [Defilade Thai translation v1.0.0 by XRL-8 ThaiMods]
+Defilade ภาษาไทย v1.0.1 โดย XRL-8 ThaiMods [Defilade Thai translation v1.0.1 by XRL-8 ThaiMods]
 
 วิธีติดตั้ง [Installation]
 1. ปิดเกม [Close the game]

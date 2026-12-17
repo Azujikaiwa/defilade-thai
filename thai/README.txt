@@ -1,4 +1,4 @@
-Defilade ภาษาไทย v1.0.0 โดย XRL-8 ThaiMods [Defilade Thai translation v1.0.0 by XRL-8 ThaiMods]
+Defilade ภาษาไทย v1.0.1 โดย XRL-8 ThaiMods [Defilade Thai translation v1.0.1 by XRL-8 ThaiMods]
 
 วิธีติดตั้งแบบง่าย [Easy install]
 ดับเบิลคลิก install_or_update.bat ระบบจะหาโฟลเดอร์เกมให้เอง ดาวน์โหลดเวอร์ชันล่าสุด ตรวจไฟล์ แล้วติดตั้งให้ ใช้ไฟล์เดียวกันนี้อัปเดตครั้งต่อไปได้ด้วย [Double-click install_or_update.bat: finds the game, downloads the latest version, checks it and installs. Run it again to update.]
