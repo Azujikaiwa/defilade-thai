@@ -21,3 +21,4 @@ Extra rules for น้อง (Defilade), learned from test 1000:
 - Patch notes (lower-case lines like "a fix for ...", "the army cap no longer ..."): plain short Thai, คุณ for the player, game mode names as in the menus (FRONTLINES = แนวหน้า, SKIRMISH = ประลองยุทธ์, MULTIPLAYER = เล่นหลายคน, HOST A GAME = เปิดห้องเกม), bridge tank = รถถังวางสะพาน, wave = ระลอก, army cap = เพดานกองทัพ, crash to desktop = เกมเด้งออก.
 - Vehicle/weapon model names stay English (Leopard 2, Bradley, BTR-80, BMP-3). AI general names (ECHELON, DEM, BOTFOR) stay English. Key names stay English.
 - Short UI labels must stay short (about as long as the English).
+- CHECK MY PC (performance test button) = ทดสอบประสิทธิภาพ (never เช็กเครื่องผม/ตรวจเครื่องผม). LOAD a map = โหลด (not บรรทุก). PERFORMANCE page = ประสิทธิภาพ.
