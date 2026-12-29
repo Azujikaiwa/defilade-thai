@@ -41,6 +41,18 @@ irm https://raw.githubusercontent.com/azujikaiwa/defilade-thai/main/install.ps1 
 
 ติดตั้งเอง: แตก ZIP แล้วก๊อป `hid.dll` กับโฟลเดอร์ `xrl8_thai` ไปไว้ข้าง `Defilade.exe` [Manual: copy hid.dll and xrl8_thai next to Defilade.exe]
 
+## macOS (beta)
+
+ปิดเกม เปิด Terminal แล้ววางคำสั่งนี้ [Close the game, open Terminal and paste]:
+
+```bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/azujikaiwa/defilade-thai/main/install.sh)"
+```
+
+สคริปต์จะหา Defilade.app ใน Steam ให้เอง ดาวน์โหลดไฟล์ macOS ตัวล่าสุด ตรวจ SHA-256 แล้วติดตั้ง ถอนม็อด: ใส่ `--uninstall` ต่อท้าย หรือดาวน์โหลด `Defilade_Thai_XRL8-macos-*.zip` จากหน้า Releases แล้วรัน `bash install_mac.sh` [Finds Defilade.app, downloads the latest macOS zip, checks SHA-256 and installs. Add --uninstall to remove.]
+
+บน Mac โฟลเดอร์ม็อดชื่อ `defilade_zh` (ชื่อนี้ฝังอยู่ในตัวโหลด) ตัวโหลดและวิธีติดตั้งบน macOS จาก [Defilade_zh](https://github.com/Minidoracat/Defilade_zh) โดย Minidoracat สัญญาอนุญาต MIT [macOS loader and install method from Defilade_zh by Minidoracat, MIT licence]
+
 ## ถอนม็อด [Uninstall]
 
 ```powershell

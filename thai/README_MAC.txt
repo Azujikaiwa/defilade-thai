@@ -1,0 +1,31 @@
+Defilade ภาษาไทย v1.1.0 สำหรับ macOS (beta) โดย XRL-8 ThaiMods [Defilade Thai translation v1.1.0 for macOS (beta) by XRL-8 ThaiMods]
+
+วิธีติดตั้งแบบง่าย [Easy install]
+1. ปิดเกม [Close the game]
+2. เปิดแอป Terminal (กด Cmd+Space แล้วพิมพ์ Terminal) [Open Terminal]
+3. พิมพ์ bash แล้วเว้นวรรค ลากไฟล์ install_mac.sh จากโฟลเดอร์นี้ไปวางในหน้าต่าง Terminal แล้วกด Enter [Type "bash ", drag install_mac.sh into Terminal, press Enter]
+   ระบบจะหาโฟลเดอร์เกมใน Steam ให้เอง แล้วติดตั้งให้ [It finds the game in your Steam libraries and installs]
+4. เปิดเกมจาก Steam ตามปกติ [Start the game from Steam]
+อัปเดตครั้งต่อไป: รันคำสั่งเดิมด้วยไฟล์ zip ใหม่ [To update, run the new zip's install_mac.sh]
+
+วิธีติดตั้งเอง [Manual install]
+1. ใน Steam คลิกขวาที่ Defilade เลือก จัดการ แล้วเลือก เรียกดูไฟล์ในเครื่อง จะเปิดโฟลเดอร์ที่มี Defilade.app [Steam: right-click Defilade, Manage, Browse local files]
+2. ก๊อปโฟลเดอร์ defilade_zh ไปวางข้าง Defilade.app (ชื่อโฟลเดอร์ต้องเป็น defilade_zh ห้ามเปลี่ยน) [Copy the defilade_zh folder next to Defilade.app; keep its name]
+3. คลิกขวาที่ Defilade.app เลือก แสดงเนื้อหาแพ็คเกจ แล้วเข้า Contents > MacOS ก๊อปไฟล์ libgodotsteam.macos.template_release.universal.dylib ไปวางในนั้น [Show Package Contents > Contents > MacOS, copy the .dylib there]
+4. ถ้า macOS เตือนว่าไฟล์มาจากอินเทอร์เน็ต ให้รันใน Terminal: xattr -dr com.apple.quarantine ตามด้วยลากโฟลเดอร์เกมมาวาง [If macOS blocks it, run xattr -dr com.apple.quarantine on the game folder]
+
+วิธีถอนม็อด [Uninstall]
+bash install_mac.sh --uninstall หรือลบโฟลเดอร์ defilade_zh และไฟล์ .dylib ใน Contents/MacOS [Or delete the defilade_zh folder and the .dylib in Contents/MacOS]
+ปิดม็อดชั่วคราว: เปิด defilade_zh/config.cfg แล้วเปลี่ยน lang = "th" เป็น lang = "en" [Set lang = "en" to turn it off]
+
+ข้อควรรู้ [Good to know]
+• เวอร์ชัน Mac ยังเป็น beta ถ้าเปิดเกมไม่ได้หรือเจอปัญหา แจ้งได้ที่เพจ facebook.com/xrl8thai [Mac version is beta; report problems on our page]
+• ม็อดแปลเฉพาะข้อความที่แสดงบนจอ เซฟ รีเพลย์ และการเล่นออนไลน์ไม่เปลี่ยน [Display-only translation]
+• ระดับคำหยาบ: เบา [Profanity: light]  • แปลด้วย AI แล้วตรวจแก้โดยคน [AI-assisted, reviewed by a person]
+
+เครดิต [Credits]
+• แปลและทำม็อด: XRL-8 ThaiMods (xrl8.net) [Translation and mod: XRL-8 ThaiMods]
+• ตัวโหลดและวิธีติดตั้งบน macOS จาก Defilade_zh โดย Minidoracat สัญญาอนุญาต MIT [macOS loader and install method from Defilade_zh by Minidoracat, MIT licence]
+• ฟอนต์ Kanit XRL8 ดัดแปลงจาก Kanit โดย Cadson Demak สัญญาอนุญาต SIL Open Font License [Font: Kanit XRL8, based on Kanit, OFL]
+• ข้อมูลตัดคำ ICU สัญญาอนุญาต Unicode [ICU line-break data, Unicode licence]
+• ม็อดแฟนเมด ไม่เกี่ยวข้องกับ RBGames [Unofficial fan translation, not affiliated with RBGames]

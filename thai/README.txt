@@ -1,4 +1,4 @@
-Defilade ภาษาไทย v1.0.1 โดย XRL-8 ThaiMods [Defilade Thai translation v1.0.1 by XRL-8 ThaiMods]
+Defilade ภาษาไทย v1.1.0 โดย XRL-8 ThaiMods [Defilade Thai translation v1.1.0 by XRL-8 ThaiMods]
 
 วิธีติดตั้งแบบง่าย [Easy install]
 ดับเบิลคลิก install_or_update.bat ระบบจะหาโฟลเดอร์เกมให้เอง ดาวน์โหลดเวอร์ชันล่าสุด ตรวจไฟล์ แล้วติดตั้งให้ ใช้ไฟล์เดียวกันนี้อัปเดตครั้งต่อไปได้ด้วย [Double-click install_or_update.bat: finds the game, downloads the latest version, checks it and installs. Run it again to update.]
@@ -17,7 +17,7 @@ Defilade ภาษาไทย v1.0.1 โดย XRL-8 ThaiMods [Defilade Thai tr
 เปิดไฟล์ config.cfg ในโฟลเดอร์ xrl8_thai แล้วเปลี่ยน lang = "th" เป็น lang = "en" [Set lang = "en" in xrl8_thai config.cfg]
 
 ใช้ได้กับ [Works with]
-• Defilade ตัวเต็ม (Early Access) และ Defilade Demo บน Steam สำหรับ Windows [Steam full game (Early Access) and demo, Windows]
+• Defilade ตัวเต็ม (Early Access) บน Steam สำหรับ Windows และ macOS (beta) [Steam full game (Early Access), Windows and macOS (beta)]
 • ไม่แก้ไฟล์เกมเดิม Steam อัปเดตหรือตรวจไฟล์เกมแล้วม็อดยังอยู่ [Does not change game files]
 
 ข้อควรรู้ [Good to know]

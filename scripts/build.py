@@ -14,7 +14,7 @@ from pathlib import Path
 
 import polib
 
-from patterns import add_aar_aliases, runtime_patterns
+from patterns import add_aar_aliases, add_case_aliases, runtime_patterns
 from verify import run_verify
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -93,6 +93,7 @@ def compile_lang_bundle(root: Path, lang: str) -> tuple[dict, list[dict]]:
     遊戲常數一條都不換（顯示端翻譯）；sinks 是 .gdc 掛鉤規則，由 patcher.gd 在玩家本機套用。
     """
     po = polib.pofile(str(root / "data" / f"{lang}.po"))
+    sinks = json.loads((root / "data" / "sinks.json").read_text(encoding="utf-8"))
     ui: dict[str, str] = {}
     tutorial_clips: dict[str, str] = {}
     for e in po:
@@ -103,7 +104,17 @@ def compile_lang_bundle(root: Path, lang: str) -> tuple[dict, list[dict]]:
             ui[e.msgid] = e.msgstr
             continue
         if ctx.startswith("script:"):
-            ui[_gdc_rel(ctx[len("script:") :]) + "\u0004" + e.msgid] = e.msgstr
+            file = _gdc_rel(ctx[len("script:") :])
+            if file == "scripts/ui/language.gdc":
+                file = {"LEFT": "time", "LOST": "staff", "SQUAD": "net", "SQUADS": "net"}[e.msgid]
+            elif file == "scripts/ui/campaign_base_panel.gdc" and e.msgid == "TRAIN":
+                for key in ("cmp_base_train", "cmp_drawer"):
+                    ui[key + "\u0004TRAIN"] = e.msgstr
+            elif file == "scripts/ui/command_wheel.gdc":
+                ui["order\u0004" + e.msgid] = e.msgstr
+            # 逐檔照抄原文的字進 Dossier 後會再查一次全域譯文（UP 變「上來」）；零寬空格讓第二次查不到
+            keep = "\u200b" if e.msgstr == e.msgid and file in sinks["file_calls"] else ""
+            ui[file + "\u0004" + e.msgid] = e.msgstr + keep
             continue
         files = set()
         for file_path, line_or_key in e.occurrences:
@@ -118,22 +129,34 @@ def compile_lang_bundle(root: Path, lang: str) -> tuple[dict, list[dict]]:
         if files == {TUTORIAL_JSON}:
             continue
         ui["script\u0004" + e.msgid] = e.msgstr
-        # 戰役單位名在卡片、無線電等處以 to_upper() 顯示
-        if any(f.startswith("Assets/Campaign/book/") for f in files) and e.msgid.upper() != e.msgid:
-            ui.setdefault("script\u0004" + e.msgid.upper(), e.msgstr.upper())
+        if e.msgid == "TRAIN":
+            ui["rail\u0004TRAIN"] = e.msgstr
+            ui["cmp_train\u0004TRAIN"] = e.msgstr
+        # 戰役單位名在卡片、無線電等處以 to_upper() 顯示；士氣理由（FrontWorth.word_of）另削掉複數 S 再接 LOST
+        if any(f.startswith("Assets/Campaign/book/") for f in files):
+            up = e.msgid.upper()
+            if up != e.msgid:
+                ui.setdefault("script\u0004" + up, e.msgstr.upper())
+            if up.endswith("S") and not up.endswith("SS"):
+                ui.setdefault("script\u0004" + up[:-1], e.msgstr.upper())
 
-    # 遊戲常把字串 to_upper() 再畫：沒有同名大寫條目時，大寫原文也查得到同一則譯文
-    # （Control 先查 ui 再查 script，所以 ui 的別名不蓋過已有的 script 大寫條目）
-    for k, v in list(ui.items()):
-        ctx, sep, mid = k.rpartition("\u0004")
-        up = mid.upper()
-        if up != mid and not (not sep and "script\u0004" + up in ui):
-            ui.setdefault(ctx + sep + up, v)
-
+    add_case_aliases(ui)
     add_aar_aliases(ui, "script\u0004", "scripts/ui/after_action.gdc\u0004")
+    # 戰報的 WEST／EAST 是陣營名（ui 層「西方」），script 層同字是方位「西」；狩獵 HUD 經 Dossier 畫字，改由 hunt_roster_* 樣板處理
+    for side in ("WEST", "EAST"):
+        if side in ui:
+            ui.setdefault("scripts/ui/after_action.gdc\u0004" + side, ui[side])
+    # 瞄準鏡把 RELOADING 逐字打出（word.substr(0, letters)）：英文前綴按比例對到譯文前綴
+    scope = "scripts/weapons/scope_view.gdc\u0004"
+    reload_zh = ui.get(scope + "RELOADING") or ui.get("script\u0004RELOADING")
+    if reload_zh:
+        for k in range(1, len("RELOADING")):
+            ui.setdefault(scope + "RELOADING"[:k], reload_zh[: -(-k * len(reload_zh) // len("RELOADING"))])
+    paused = ui.get("script\u0004%s paused the match")
+    if paused and "a player" in ui:
+        ui["scripts/ui/chat_box.gdc\u0004a player paused the match"] = paused.replace("%s", ui["a player"])
     raw_pats = json.loads((root / "data" / "patterns.json").read_text(encoding="utf-8"))
     pats = [p.bundle() for p in runtime_patterns(raw_pats, lang, po)]
-    sinks = json.loads((root / "data" / "sinks.json").read_text(encoding="utf-8"))
     bundle: dict = {"lang": lang, "ui": ui, "sinks": sinks}
     if tutorial_clips:
         bundle["tutorial_clips"] = tutorial_clips
@@ -218,8 +241,9 @@ def main() -> int:
     stage = ROOT / "dist" / f"{args.platform}_{'nexus_' if args.nexus else ''}stage"
     if stage.exists():
         shutil.rmtree(stage)
-    mod_dst = stage / "xrl8_thai"
-    shutil.copytree(ROOT / "mod" / "defilade_zh", mod_dst)
+    # macOS 載入器把資料夾名 defilade_zh 寫死在已簽章的 dylib 裡
+    mod_dst = stage / ("defilade_zh" if args.platform == "macos" else "xrl8_thai")
+    shutil.copytree(ROOT / "mod" / "xrl8_thai", mod_dst)
     if args.nexus:
         (mod_dst / "update.gd").unlink()
         net = [p.name for p in mod_dst.glob("*.gd") if any(k in p.read_text(encoding="utf-8") for k in ("HTTPRequest", "HTTPClient", "StreamPeer", "WebSocket", "PacketPeer"))]
@@ -232,12 +256,13 @@ def main() -> int:
         cfg = cfg.replace("check_update = true", "check_update = false")
     else:
         cfg = cfg.replace("check_update = false", "check_update = true")
-        for extra in ("install_or_update.bat", "uninstall.bat"):
+        extras = ("install_mac.sh",) if args.platform == "macos" else ("install_or_update.bat", "uninstall.bat")
+        for extra in extras:
             shutil.copy2(ROOT / "thai" / extra, stage / extra)
     (mod_dst / "config.cfg").write_text(cfg, encoding="utf-8", newline="\n")
     shutil.copy2(ROOT / "thai" / ("README_NEXUS.txt" if args.nexus else "README.txt"), stage / "README_Thai_mod.txt")
     if args.platform == "macos":
-        shutil.copy2(ROOT / "loader" / "mac" / "INSTALL.txt", stage / "INSTALL.txt")
+        shutil.copy2(ROOT / "thai" / "README_MAC.txt", stage / "README_Thai_mod.txt")
 
     for lang in ("th",):
         bundle, pats = compile_lang_bundle(ROOT, lang)
@@ -275,7 +300,10 @@ def main() -> int:
 
     digest = sha256_file(zip_path)
     sha_path = out_dir / "SHA256SUMS.txt"
-    sha_path.write_text(f"{digest}  {zip_name}\n", encoding="utf-8", newline="\n")
+    keep = []
+    if sha_path.exists():  # 同一版的 win64 與 macos 共用一份 SHA256SUMS.txt
+        keep = [l for l in sha_path.read_text(encoding="utf-8").splitlines() if l.strip() and not l.endswith(zip_name) and f"-{args.version}" in l]
+    sha_path.write_text("\n".join(keep + [f"{digest}  {zip_name}"]) + "\n", encoding="utf-8", newline="\n")
     print(f"[✓] 已產出 {zip_path}（{zip_path.stat().st_size / 1024:.1f} KB）")
     print(f"    SHA-256: {digest}")
     return 0

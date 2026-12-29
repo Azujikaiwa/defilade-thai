@@ -175,7 +175,10 @@ func _make_card() -> PanelContainer:
 	var close := _CREDIT.link(_t.close, mute)
 	close.pressed.connect(_dismiss.bind(false))
 	head.add_child(close)
-	var how := _label(_t.how % [_ver, _t.term if mac else "PowerShell"], mute)
+	var how_fmt: String = _t.how
+	if mac:
+		how_fmt = how_fmt.replace(" หรือดับเบิลคลิก install_or_update.bat", "")
+	var how := _label(how_fmt % [_ver, _t.term if mac else "PowerShell"], mute)
 	how.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(how)
 	var line := _label(cmd, Color(_CREDIT.INK, 0.8))
