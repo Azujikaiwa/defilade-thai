@@ -1,0 +1,69 @@
+en	th	note
+Rifleman	พลปืนเล็ก	ทหารราบพื้นฐาน
+Medic	เสนารักษ์	ในบทพูดตะโกนเรียกได้ "หมอ!"
+Medic tent	เต็นท์พยาบาล	อาคาร ไม่ใช่หน่วย
+Engineer	ช่าง	ทหารช่าง/ซ่อมยานพาหนะ (ชื่อเต็ม ทหารช่าง)
+Soldier	ทหาร	
+Infantry	ทหารราบ	
+Tank	รถถัง	
+ATGM	จรวดต่อสู้รถถังนำวิถี	ช่องแคบใช้ ATGM
+IFV	รถรบทหารราบ	ช่องแคบใช้ IFV
+APC	รถลำเลียงพล	ช่องแคบใช้ APC
+FOB	ฐานส่วนหน้า	ช่องแคบใช้ FOB
+Forward base	ฐานส่วนหน้า	
+Outpost	ที่มั่นแนวหน้า	
+Trench	สนามเพลาะ	
+Mortar	ปืนครก	
+Missile	ขีปนาวุธ	
+Rocket	จรวด	
+Helicopter	เฮลิคอปเตอร์	ช่องแคบ ฮ.
+Gunship	ฮ.โจมตี	
+Ammunition / Ammo	กระสุน	
+Magazine	แม็ก	ภาษาพูดทหาร
+Flare	พลุลวง	เฮลิคอปเตอร์ปล่อยหลบขีปนาวุธ
+Radar	เรดาร์	
+Laser	เลเซอร์	
+Suppression / Suppressed	ถูกกดดันด้วยการยิง / โดนกดหัว	UI = ถูกกดดัน, บทพูด = โดนกดหัว
+Under fire	โดนยิง	
+Track (vehicle)	สายพาน	
+Tyre	ยาง	
+Supply	เสบียง	ของส่งกำลังบำรุงทั่วไป
+Supply Lorry	รถขนเสบียง	
+Crate	ลังเสบียง	
+Ammo truck	รถขนกระสุน	
+Medevac	ส่งกลับสายแพทย์	บทพูด "อพยพคนเจ็บ"
+Machine gun	ปืนกล	
+Artillery	ปืนใหญ่	
+Air defence	ต่อสู้อากาศยาน	
+Air strike	การโจมตีทางอากาศ	
+Sniper	พลซุ่มยิง	
+Marksman	พลแม่นปืน	
+Drone	โดรน	
+Prisoner	เชลย	
+Ambush	ซุ่มโจมตี	
+Hold fire	หยุดยิง	คำสั่ง
+Fire free / Fire at will	ยิงได้อิสระ	
+Squad	หมู่	
+Section	ตอน	
+Platoon	หมวด	
+Garrison	ประจำการ	ในอาคาร = เข้าประจำ
+Barracks	ค่ายทหาร	
+Single player	เล่นคนเดียว	
+Multiplayer	เล่นหลายคน	
+Options	ตัวเลือก	
+Settings	ตั้งค่า	
+Resolution	ความละเอียด	
+Fullscreen	เต็มจอ	
+Default	ค่าเริ่มต้น	
+Replays	รีเพลย์	
+Credits	ทีมผู้สร้าง	เมนู; ถ้าเป็นแต้มซื้อของ = เครดิต
+Tutorial	บทสอน	
+Skirmish	ประลองยุทธ์	โหมดเกม
+Sandbox	แซนด์บ็อกซ์	
+Campaign	แคมเปญ	
+Frontlines	แนวหน้า	โหมดเกม
+Anti-aliasing	ลดรอยหยัก	
+Frame rate	เฟรมเรต	
+Vertical sync	VSync	
+Bradley / Stryker / Leopard 2A4 / T-72 / BMP-2	(ไม่แปล)	ชื่อรุ่นคงอังกฤษ
+Defilade / RBGames	(ไม่แปล)	ชื่อเกม/บริษัท
