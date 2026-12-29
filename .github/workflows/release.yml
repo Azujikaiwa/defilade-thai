@@ -1,0 +1,19 @@
+name: release
+on:
+  push:
+    branches: [claude/project-thread-dqqi0o]
+    paths: ['release/RELEASE.json']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create release from release/
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=$(python3 -c "import json;print(json.load(open('release/RELEASE.json'))['tag'])")
+          cd release && sha256sum -c SHA256SUMS.txt
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target main --title "$TAG" --notes-file NOTES.md --latest *-win64-*.zip *-macos-*.zip SHA256SUMS.txt
